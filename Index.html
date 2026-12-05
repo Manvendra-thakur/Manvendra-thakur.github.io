@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manvendra Pratap Singh | Full Stack Java Developer</title>
+<meta name="description" content="Portfolio of Manvendra Pratap Singh, Java full stack developer skilled in Spring Boot, REST APIs, MySQL and Angular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fc;--card:rgba(255,255,255,.72);--line:#dde3f0;--text:#0f1b33;--muted:#5a6580;--a1:#3b5bff;--a2:#06b6d4;--grad:linear-gradient(120deg,var(--a1),var(--a2));--onaccent:#fff;--sun:#f0a020;--glow:.16}
+[data-theme=dark]{--bg:#080d1a;--card:rgba(20,29,52,.62);--line:#24304f;--text:#eaeefa;--muted:#9ba8c6;--a1:#6d86ff;--a2:#22d3ee;--onaccent:#06101f;--glow:.22}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--text);font:400 1.02rem/1.7 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 12% 8%,color-mix(in srgb,var(--a1) calc(var(--glow)*100%),transparent),transparent),radial-gradient(520px 420px at 90% 30%,color-mix(in srgb,var(--a2) calc(var(--glow)*100%),transparent),transparent)}
+h1,h2,h3,.ui{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+header{position:fixed;top:14px;left:0;right:0;z-index:30;display:flex;justify-content:center;padding:0 .8rem}
+.bar{display:flex;align-items:center;gap:1.2rem;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;padding:.45rem .5rem .45rem 1.3rem;box-shadow:0 8px 30px rgba(15,27,51,.08)}
+.brand{font:800 1.05rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav{display:flex;gap:1.2rem;font-size:.92rem}
+nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--text)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--a1)}
+#menu{display:none}
+
+.hero{text-align:center;padding:8.5rem 0 5rem;display:flex;flex-direction:column;align-items:center}
+.arch{position:relative;width:210px;padding:0 12px 12px 0;margin-bottom:2rem}
+.arch::before{content:"";position:absolute;inset:12px 0 0 12px;border-radius:999px 999px 26px 26px;background:var(--grad);opacity:.9}
+.photo{position:relative;z-index:1;aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--bg);border:3px solid var(--bg)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.initials{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font:800 4rem "Bricolage Grotesque",sans-serif;color:var(--a1)}
+.status{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);padding:.35rem .95rem;border-radius:99px;font-size:.88rem}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 25%,transparent)}
+h1{font-size:clamp(2.5rem,7.5vw,4.8rem);line-height:1.02;font-weight:800;letter-spacing:-.035em;margin:1.2rem 0 1rem}
+.role-line{font:600 1.25rem "Bricolage Grotesque",sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:36rem;color:var(--muted);font-size:1.1rem;margin-top:.9rem}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:2rem 0 1.5rem}
+.btn{font:600 .98rem "Bricolage Grotesque",sans-serif;padding:.8rem 1.5rem;border-radius:12px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--grad);color:var(--onaccent);box-shadow:0 10px 24px color-mix(in srgb,var(--a1) 35%,transparent)}
+.btn-ghost{background:var(--card);color:var(--text);border-color:var(--line);backdrop-filter:blur(10px)}
+.btn-ghost:hover{border-color:var(--a1)}
+.social{display:flex;gap:.7rem}
+.social a{font:500 .9rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem;transition:.2s}
+.social a:hover{color:var(--a1);border-color:var(--a1)}
+
+section.blk{padding:4.2rem 0;text-align:center}
+h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--grad);margin:.8rem auto 2.4rem}
+.card{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:1.5rem;text-align:left;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--a1);box-shadow:0 16px 36px rgba(15,27,51,.10)}
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.about-p{max-width:680px;margin:0 auto 2rem;color:var(--muted);font-size:1.08rem}
+.sub{color:var(--muted);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.chips span{font-size:.85rem;padding:.2rem .7rem;border-radius:99px;background:color-mix(in srgb,var(--a1) 11%,transparent);border:1px solid color-mix(in srgb,var(--a1) 22%,transparent)}
+.exp{max-width:760px;margin:0 auto;border-left:4px solid var(--a1)}
+.exp .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem}
+.exp ul{margin:.8rem 0 0 1.1rem;color:var(--muted)}
+.exp li{margin:.3rem 0}
+.proj{border-top:4px solid transparent;border-image:var(--grad) 1;display:flex;flex-direction:column}
+.proj p{color:var(--muted);margin-bottom:.8rem;flex:1}
+.proj a{font:600 .92rem "Bricolage Grotesque",sans-serif;color:var(--a1);text-underline-offset:4px;margin-top:1rem}
+.tag{font:600 .72rem "Bricolage Grotesque",sans-serif;color:var(--onaccent);background:var(--grad);padding:.15rem .6rem;border-radius:99px;vertical-align:middle;margin-left:.4rem}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:1.4rem;text-align:left}
+.info{display:grid;gap:1rem;align-content:start}
+.info .card{padding:1.1rem 1.3rem}
+.info span{display:block;font:600 .8rem "Bricolage Grotesque",sans-serif;color:var(--muted)}
+.info a{text-underline-offset:4px;word-break:break-word}
+form{display:grid;gap:1.1rem}
+label{display:grid;gap:.4rem;font:600 .92rem "Bricolage Grotesque",sans-serif}
+input,textarea{font:400 1rem "Inter",sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.75rem .95rem;width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--a1);outline-offset:0;border-color:var(--a1)}
+form .btn{justify-self:start}
+form .btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+#status{font:500 .92rem "Bricolage Grotesque",sans-serif;min-height:1.4em}
+#status.ok{color:#15803d}#status.err{color:#c2410c}
+[data-theme=dark] #status.ok{color:#4ade80}[data-theme=dark] #status.err{color:#fb923c}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .contact{grid-template-columns:1fr}
+  #menu{display:grid}
+  .bar{width:100%;justify-content:space-between}
+  nav{display:none;position:absolute;top:calc(100% + 8px);left:.8rem;right:.8rem;flex-direction:column;gap:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:.6rem 1.2rem}
+  nav.open{display:flex}
+  nav a{padding:.65rem 0}
+  .hero{padding-top:7rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">Manvendra</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:.4rem">
+      <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">◐</button>
+      <button class="icon-btn" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <div class="arch rise">
+      <div class="photo">
+        <img src="assets/photo1.jpg" alt="Portrait of Manvendra Pratap Singh" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="initials" aria-hidden="true">MP</div>
+      </div>
+    </div>
+    <span class="status rise" style="--d:.1s"><i></i>Open to full-time Java developer roles</span>
+    <h1 class="rise" style="--d:.15s">Manvendra Pratap Singh</h1>
+    <div class="role-line rise" style="--d:.2s">Full Stack Java Developer</div>
+    <p class="lead rise" style="--d:.25s">I build backend-focused web applications with Spring Boot, REST APIs and MySQL, with Angular on the front.</p>
+    <div class="cta rise" style="--d:.3s">
+      <a class="btn btn-primary" href="assets/Manvendra_Pratap_Singh_Resume.pdf" download>Download resume</a>
+      <a class="btn btn-ghost" href="#contact">Contact me</a>
+    </div>
+    <div class="social rise" style="--d:.35s">
+      <a href="https://github.com/Manvendra-thakur" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/manvendra-pratap-singh-42b17a2b3" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:manvendras0505@gmail.com">Email</a>
+    </div>
+  </section>
+
+  <section class="blk" id="about">
+    <h2 class="rv">About me</h2>
+    <p class="about-p rv">I’m a final-year B.Tech student in Computer Science Engineering, graduating in 2027, and a Java Developer Trainee at JavaHub India in Jaipur. I like turning requirements into working systems: designing the schema, building the REST API, securing it with JWT and testing it until it behaves. I’ve solved 450+ DSA problems on LeetCode, Coding Ninjas and TUF.</p>
+    <div class="grid">
+      <div class="card rv"><h3>B.Tech, CSE</h3><p class="sub">Dr. Ram Manohar Lohia University, Ayodhya</p><div class="chips"><span>Expected 2027</span><span>CGPA 7.64/10</span></div></div>
+      <div class="card rv"><h3>Class XII</h3><p class="sub">S.S.S.V.I.C., Ayodhya</p><div class="chips"><span>78%</span><span>2022</span></div></div>
+      <div class="card rv"><h3>Class X</h3><p class="sub">K.S.M.E.I., Ambedkarnagar</p><div class="chips"><span>77%</span><span>2020</span></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="skills">
+    <h2 class="rv">Skills</h2>
+    <div class="grid">
+      <div class="card rv"><h3>Languages</h3><div class="chips"><span>Java</span><span>C</span><span>JavaScript</span><span>TypeScript</span></div></div>
+      <div class="card rv"><h3>Backend</h3><div class="chips"><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>Hibernate</span><span>JDBC</span><span>REST APIs</span></div></div>
+      <div class="card rv"><h3>Frontend</h3><div class="chips"><span>Angular</span><span>HTML</span><span>CSS</span><span>Tailwind CSS</span><span>Java Swing</span></div></div>
+      <div class="card rv"><h3>Databases</h3><div class="chips"><span>MySQL</span><span>Oracle</span></div></div>
+      <div class="card rv"><h3>Tools</h3><div class="chips"><span>Git</span><span>GitHub</span><span>Docker</span><span>IntelliJ IDEA</span><span>Eclipse</span><span>VS Code</span></div></div>
+      <div class="card rv"><h3>Cloud and core</h3><div class="chips"><span>Google Cloud</span><span>Oracle Cloud</span><span>DSA</span><span>OOP</span></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="experience">
+    <h2 class="rv">Experience</h2>
+    <div class="card exp rv">
+      <div class="head"><h3>Java Developer Trainee, JavaHub India Pvt Ltd</h3><span class="sub">Jaipur · June 2026 to present</span></div>
+      <ul>
+        <li>Built Java applications as part of hands-on software development training.</li>
+        <li>Implemented database connectivity with JDBC and CRUD operations on MySQL.</li>
+        <li>Developed REST APIs and business logic in Spring Boot, using layered architecture, exception handling and data validation.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="blk" id="projects">
+    <h2 class="rv">Projects</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <article class="card proj rv">
+        <h3>Employee Payroll Salary System</h3>
+        <p>Manages employee records and monthly salary processing, including HRA, DA, PF and loss-of-pay calculations. The MySQL schema is accessed through JDBC.</p>
+        <div class="chips"><span>Java</span><span>Spring Boot</span><span>JDBC</span><span>MySQL</span><span>Angular</span></div>
+        <a href="https://github.com/Manvendra-thakur/payroll-system" target="_blank" rel="noopener">View code on GitHub</a>
+      </article>
+      <article class="card proj rv">
+        <h3>SeatLock <span class="tag">In progress</span></h3>
+        <p>Full stack ticket booking platform with JWT role-based security and concurrency-safe seat booking, so two people can’t book the same seat.</p>
+        <div class="chips"><span>Java 17</span><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>MySQL</span><span>Spring Data JPA</span></div>
+        <a href="https://github.com/Manvendra-thakur/SeatLock" target="_blank" rel="noopener">View code on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="blk" id="achievements">
+    <h2 class="rv">Certifications and activities</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <div class="card rv"><h3>Oracle Certified Professional</h3><p class="sub">Scored 90%</p></div>
+      <div class="card rv"><h3>Oracle Java Foundations</h3><p class="sub">Oracle certification</p></div>
+      <div class="card rv"><h3>Gemini Prompt Engineer</h3><p class="sub">Prompt engineering certification</p></div>
+      <div class="card rv"><h3>Campus Ambassador</h3><p class="sub">Physics Wallah: communication, leadership and team coordination on campus</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="contact">
+    <h2 class="rv">Contact me</h2>
+    <p class="about-p rv" style="margin-bottom:2rem">I’m looking for a full-time Java developer role. Send me a message about an opening or a project, or reach me directly.</p>
+    <div class="contact">
+      <div class="info rv">
+        <div class="card"><span>Email</span><a href="mailto:manvendras0505@gmail.com">manvendras0505@gmail.com</a></div>
+        <div class="card"><span>Phone</span><a href="tel:+917705059103">+91 77050 59103</a></div>
+        <div class="card"><span>Location</span>Ayodhya, Uttar Pradesh</div>
+      </div>
+      <form id="form" class="card rv" novalidate>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <label>Your name<input name="name" type="text" required autocomplete="name"></label>
+        <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn btn-primary" type="submit" id="send">Send message</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Manvendra Pratap Singh</footer>
+
+<script>
+/* Paste your free Web3Forms access key here. Until then, the form opens your email app instead. */
+const WEB3FORMS_KEY = "YOUR_ACCESS_KEY_HERE";
+const MY_EMAIL = "manvendras0505@gmail.com";
+
+const root = document.documentElement;
+try {
+  const saved = localStorage.getItem("theme");
+  root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+} catch (e) {}
+document.getElementById("theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+};
+const nav = document.getElementById("nav"), menu = document.getElementById("menu");
+menu.onclick = () => menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+nav.querySelectorAll("a").forEach(a => a.onclick = () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+const form = document.getElementById("form"), statusEl = document.getElementById("status"), btn = document.getElementById("send");
+const say = (msg, cls) => { statusEl.textContent = msg; statusEl.className = cls || ""; };
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  if (d.botcheck) return;
+  if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || d.message.trim().length < 5) {
+    return say("Enter your name, a valid email and a message of at least 5 characters.", "err");
+  }
+  if (WEB3FORMS_KEY === "YOUR_ACCESS_KEY_HERE") {
+    const body = `${d.message}\n\nFrom: ${d.name} (${d.email})`;
+    location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent("Portfolio message from " + d.name)}&body=${encodeURIComponent(body)}`;
+    return say("Opening your email app with the message filled in.", "ok");
+  }
+  btn.disabled = true; btn.textContent = "Sending…"; say("");
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: "Portfolio message from " + d.name, name: d.name, email: d.email, message: d.message })
+    });
+    const out = await res.json();
+    if (!out.success) throw new Error(out.message);
+    form.reset(); say("Message sent. Thanks, I’ll reply soon.", "ok");
+  } catch (err) {
+    say("Message not sent. Check your connection and try again, or email " + MY_EMAIL + " directly.", "err");
+  } finally {
+    btn.disabled = false; btn.textContent = "Send message";
+  }
+});
+</script>
+</body>
+</html>
